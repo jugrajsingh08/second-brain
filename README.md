@@ -1,10 +1,10 @@
 # Second Brain 🧠
 
-A full-stack personal knowledge management application designed to help users organize, manage, and retrieve their notes efficiently.
+### Your Personal Knowledge Management System
 
-## Overview
+Second Brain is a full-stack knowledge management application built to help users create, organize, search, and manage personal notes efficiently.
 
-Second Brain is a personal knowledge management system built with a React frontend and a Java Spring Boot backend. It provides REST APIs for note management and tagging, with search, sorting, and pagination functionality.
+It combines a React frontend with a Java Spring Boot backend and MySQL database, providing a structured way to manage knowledge through notes, tags, and search functionality.
 
 ## Features
 
@@ -98,7 +98,7 @@ The backend uses these environment variables:
 - `DB_USERNAME` — defaults to `root`
 - `DB_PASSWORD` — your MySQL password
 
-Configure them in your terminal before starting the backend. For PowerShell:
+Configure them in PowerShell before starting the backend:
 
 ```powershell
 $env:DB_USERNAME = "root"
@@ -160,4 +160,4 @@ GitHub: [@jugraj-008](https://github.com/jugraj-008)
 
 ---
 
-Built as a full-stack project to strengthen practical skills in Java, Spring Boot, React, REST APIs, and database management.
+Built with Java, Spring Boot, React, and MySQL.
