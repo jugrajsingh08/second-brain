@@ -1,91 +1,54 @@
-# Second Brain 🧠
+# Second Brain
 
-### Your Personal Knowledge Management System
+![Second Brain Hero](docs/hero.svg)
 
-Second Brain is a full-stack knowledge management application built to help users create, organize, search, and manage personal notes efficiently.
+A full-stack personal knowledge management application. Create, organize, search, and manage notes with tags, powered by a React frontend and a Java Spring Boot backend backed by MySQL.
 
-It combines a React frontend with a Java Spring Boot backend and MySQL database, providing a structured way to manage knowledge through notes, tags, and search functionality.
+## Current Features
 
-## Features
+- **Notes CRUD** — create, view, update, and delete notes
+- **Tags** — create tags and associate them with notes
+- **Search** — search notes by title keyword
+- **Sorting & Pagination** — configurable page size and sort order
+- **Validation** — input validation with centralized exception handling
+- **Health Endpoint** — backend health check
 
-- Create, view, update, and delete notes.
-- Organize notes using tags.
-- View and create tags.
-- Search notes.
-- Sort and paginate notes.
-- Input validation and centralized exception handling.
-- REST API integration between frontend and backend.
+## Architecture
+
+![Architecture](docs/architecture.svg)
+
+1. React UI running on Vite dev server (port 5173)
+2. Vite proxies `/api` requests to the Spring Boot backend (port 8080)
+3. Spring Boot controllers receive requests via Spring MVC
+4. Service layer handles business logic
+5. Spring Data JPA / Hibernate maps entities to MySQL
+6. MySQL stores notes and tags in the `second_brain` database
 
 ## Tech Stack
 
-**Frontend**
-- React
-- JavaScript
-- Vite
-- CSS
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 19, Vite, JavaScript, CSS |
+| Backend | Java 17, Spring Boot 3.5, Spring MVC, Spring Data JPA, Hibernate |
+| Database | MySQL |
+| Build | Maven (wrapper included) |
 
-**Backend**
-- Java 17
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Hibernate
-- Maven
-
-**Database**
-- MySQL
-
-**Tools**
-- Git
-- GitHub
-- IntelliJ IDEA
-- Postman / HTTP Client
-
-## Project Structure
-
-```text
-second-brain/
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── assets/
-│   │   ├── App.jsx
-│   │   ├── api.js
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-│
-├── second-brain/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/
-│   │   │   └── resources/
-│   │   └── test/
-│   ├── pom.xml
-│   └── mvnw
-│
-└── README.md
-```
-
-## Getting Started
-
-### Prerequisites
+## Prerequisites
 
 - Java 17 or later
 - Node.js and npm
-- MySQL
-- Git
+- MySQL running locally
 
-### 1. Clone the repository
+## Setup
+
+### 1. Clone
 
 ```bash
-git clone https://github.com/jugraj-008/second-brain.git
+git clone https://github.com/jugrajsingh08/second-brain.git
 cd second-brain
 ```
 
-### 2. Configure the database
+### 2. Configure Database
 
 Start MySQL and create the database:
 
@@ -93,71 +56,77 @@ Start MySQL and create the database:
 CREATE DATABASE second_brain;
 ```
 
-The backend uses these environment variables:
+Set environment variables:
 
 - `DB_USERNAME` — defaults to `root`
 - `DB_PASSWORD` — your MySQL password
 
-Configure them in PowerShell before starting the backend:
+> **Reminder:** Never commit credentials to the repository. Use environment variables or a `.env` file excluded by `.gitignore`.
 
-```powershell
-$env:DB_USERNAME = "root"
-$secure = Read-Host "Enter MySQL password" -AsSecureString
-$env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $secure).Password
-```
+### 3. Run Backend
 
-### 3. Run the backend
-
-Open a terminal in the project root:
-
-```powershell
+```bash
+# Windows
 cd second-brain
 .\mvnw.cmd spring-boot:run
+
+# Unix / macOS
+cd second-brain
+./mvnw spring-boot:run
 ```
 
-Backend runs at:
+Backend runs at `http://localhost:8080`.
 
-`http://localhost:8080`
+### 4. Run Frontend
 
-### 4. Run the frontend
-
-Open another terminal in the project root:
-
-```powershell
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Frontend runs at:
-
-`http://localhost:5173`
-
-The Vite development server proxies `/api` requests to the backend.
+Frontend runs at `http://localhost:5173`.
 
 ## API Endpoints
 
 | Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/tags` | Retrieve tags |
+|--------|----------|---------|
+| GET | `/` | Health check |
+| GET | `/notes?page=0&size=6&sort=id,desc` | List notes with pagination |
+| POST | `/notes` | Create a note |
+| PUT | `/notes/{id}` | Update a note |
+| DELETE | `/notes/{id}` | Delete a note |
+| GET | `/notes/search?keyword=...` | Search notes by title |
+| GET | `/tags` | List all tags |
 | POST | `/tags` | Create a tag |
 
-The backend also provides note management endpoints.
+## Repository Structure
 
-## Future Enhancements
+```
+second-brain/
+├── frontend/          # React + Vite frontend
+├── second-brain/      # Spring Boot backend
+├── docs/              # Documentation assets
+├── .gitignore
+└── README.md
+```
 
-- User authentication and authorization using Spring Security and JWT.
-- Improved note organization and tag filtering.
-- Docker-based deployment.
-- API documentation using Swagger / OpenAPI.
-- Cloud deployment.
+## Limitations
+
+- No user authentication or authorization yet
+- No production deployment or Docker setup
+- Backend test source folder is currently empty
+- No Swagger/OpenAPI documentation yet
+
+## Planned Next Steps
+
+*Not yet implemented — listed for reference.*
+
+- User authentication with Spring Security and JWT
+- Docker-based deployment
+- API documentation with Swagger / OpenAPI
+- Cloud hosting
 
 ## Author
 
-**Jugraj Singh**
-
-GitHub: [@jugraj-008](https://github.com/jugraj-008)
-
----
-
-Built with Java, Spring Boot, React, and MySQL.
+**Jugraj Singh** — [GitHub](https://github.com/jugrajsingh08)
