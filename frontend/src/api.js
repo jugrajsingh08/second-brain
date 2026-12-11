@@ -1,8 +1,10 @@
 
-// Dev requests go through the Vite proxy (see vite.config.js), which forwards
-// /api/* to the Spring Boot server at http://localhost:8080.
+// In development requests go through the Vite proxy (see vite.config.js), which
+// forwards /api/* to the Spring Boot server at http://localhost:8080.
+// In production (Vercel) VITE_API_BASE_URL points straight at the deployed API.
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
+const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
+const BASE_URL = configuredBaseUrl ? configuredBaseUrl.replace(/\/+$/, '') : '/api'
 
 async function request(path, options = {}) {
   const response = await fetch(`${BASE_URL}${path}`, {

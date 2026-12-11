@@ -14,7 +14,7 @@ public class HomeController {
     }
 
     // Rest Request
-    @GetMapping("/")
+    @GetMapping({"/", "/health"})
         public HealthResponse home() {
         return healthService.getHealth();
 

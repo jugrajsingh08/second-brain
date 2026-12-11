@@ -27,7 +27,16 @@ Vite proxies `/api/*` to the backend, so `/api/notes` becomes
 the health pill to show `RUNNING` on first load.
 
 To point at a different backend URL, set `VITE_API_BASE_URL` (for example
-`VITE_API_BASE_URL=http://localhost:8080`).
+`VITE_API_BASE_URL=http://localhost:8080`). Use the API's base URL with no
+trailing slash and no `/api` suffix.
+
+## Deploy (Vercel)
+
+Set the project's Root Directory to `frontend`, keep the Vite preset, and add
+the environment variable `VITE_API_BASE_URL=https://your-backend.onrender.com`.
+`vercel.json` already provides the build settings and the SPA fallback.
+The backend must allow this site's origin via its `CORS_ALLOWED_ORIGINS`.
+See `../DEPLOYMENT.md` for the full walkthrough.
 
 ## Scripts
 
