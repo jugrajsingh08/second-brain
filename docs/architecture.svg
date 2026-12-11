@@ -1,39 +1,19 @@
-&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500"&gt;
-  &lt;defs&gt;
-    &lt;linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%"&gt;
-      &lt;stop offset="0%" style="stop-color:#1c1c2a"/&gt;
-      &lt;stop offset="100%" style="stop-color:#2a2a3a"/&gt;
-    &lt;/linearGradient&gt;
-    &lt;marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"&gt;
-      &lt;polygon points="0 0, 10 3.5, 0 7" fill="#d4a017" opacity="0.7"/&gt;
-    &lt;/marker&gt;
-  &lt;/defs&gt;
-  &lt;rect width="1200" height="500" fill="url(#bg2)" rx="12"/&gt;
-  &lt;text x="600" y="40" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#d4a017" letter-spacing="2"&gt;SECOND BRAIN — ARCHITECTURE&lt;/text&gt;
-  &lt;rect x="40" y="80" width="200" height="90" rx="8" fill="none" stroke="#7a8a4e" stroke-width="2"/&gt;
-  &lt;text x="140" y="118" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f5f0e8"&gt;React UI&lt;/text&gt;
-  &lt;text x="140" y="142" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="11" fill="#7a8a4e"&gt;Vite Dev Server :5173&lt;/text&gt;
-  &lt;line x1="240" y1="125" x2="310" y2="125" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;text x="275" y="115" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="10" fill="#d4a017" opacity="0.8"&gt;/api proxy&lt;/text&gt;
-  &lt;rect x="310" y="80" width="180" height="90" rx="8" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.6"/&gt;
-  &lt;text x="400" y="118" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f5f0e8"&gt;Vite Proxy&lt;/text&gt;
-  &lt;text x="400" y="142" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="11" fill="#d4a017" opacity="0.8"&gt;forwards /api&lt;/text&gt;
-  &lt;line x1="490" y1="125" x2="560" y2="125" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;rect x="560" y="70" width="200" height="110" rx="8" fill="none" stroke="#7a8a4e" stroke-width="2"/&gt;
-  &lt;text x="660" y="100" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f5f0e8"&gt;Spring Boot&lt;/text&gt;
-  &lt;text x="660" y="122" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="13" fill="#7a8a4e"&gt;Controllers&lt;/text&gt;
-  &lt;text x="660" y="148" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="10" fill="#f5f0e8" opacity="0.6"&gt;Spring MVC :8080&lt;/text&gt;
-  &lt;line x1="660" y1="180" x2="660" y2="230" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;rect x="560" y="230" width="200" height="90" rx="8" fill="none" stroke="#7a8a4e" stroke-width="2"/&gt;
-  &lt;text x="660" y="268" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f5f0e8"&gt;Service Layer&lt;/text&gt;
-  &lt;text x="660" y="292" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="11" fill="#7a8a4e"&gt;Business Logic&lt;/text&gt;
-  &lt;line x1="660" y1="320" x2="660" y2="370" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;rect x="560" y="370" width="200" height="80" rx="8" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.6"/&gt;
-  &lt;text x="660" y="402" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f5f0e8"&gt;Spring Data JPA&lt;/text&gt;
-  &lt;text x="660" y="426" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="13" fill="#d4a017" opacity="0.8"&gt;Hibernate ORM&lt;/text&gt;
-  &lt;line x1="760" y1="410" x2="880" y2="410" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;rect x="880" y="370" width="200" height="80" rx="8" fill="none" stroke="#7a8a4e" stroke-width="2"/&gt;
-  &lt;text x="980" y="402" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f5f0e8"&gt;MySQL&lt;/text&gt;
-  &lt;text x="980" y="426" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="11" fill="#7a8a4e"&gt;second_brain&lt;/text&gt;
-  &lt;text x="600" y="478" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="11" fill="#f5f0e8" opacity="0.5"&gt;Notes CRUD  •  Tags  •  Search  •  Sorting  •  Pagination  •  Validation  •  Health Endpoint&lt;/text&gt;
-&lt;/svg&gt;
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">Second Brain system architecture</title><desc id="desc">React, Vite, Spring Boot, service layer, JPA and MySQL architecture.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171821"/><stop offset="1" stop-color="#282936"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#d4a017" stroke-width="1.2"/></marker></defs>
+<rect width="1200" height="500" rx="22" fill="url(#bg)" stroke="#65552d" stroke-width="2"/>
+<text x="42" y="48" fill="#f5f0e8" font-family="Arial, sans-serif" font-size="25" font-weight="700">SYSTEM ARCHITECTURE</text><text x="42" y="72" fill="#b6a16c" font-family="monospace" font-size="12" letter-spacing="1.4">REQUEST FLOW / CURRENT LOCAL DEVELOPMENT</text>
+<g font-family="Arial, sans-serif" text-anchor="middle">
+<g><rect x="34" y="125" width="165" height="148" rx="15" fill="#25271f" stroke="#89905e" stroke-width="2"/><text x="116" y="158" fill="#d7d7a8" font-size="14" font-weight="700">FRONTEND</text><text x="116" y="197" fill="#f5f0e8" font-size="20" font-weight="700">React UI</text><text x="116" y="226" fill="#c6c1ad" font-size="13">Notes &amp; tags</text><text x="116" y="247" fill="#c6c1ad" font-size="13">Search / sort / pages</text></g>
+<g><rect x="229" y="125" width="165" height="148" rx="15" fill="#25271f" stroke="#89905e" stroke-width="2"/><text x="311" y="158" fill="#d7d7a8" font-size="14" font-weight="700">DEV SERVER</text><text x="311" y="197" fill="#f5f0e8" font-size="20" font-weight="700">Vite</text><text x="311" y="226" fill="#c6c1ad" font-size="13">/api proxy</text><text x="311" y="247" fill="#c6c1ad" font-size="13">localhost:8080</text></g>
+<g><rect x="424" y="125" width="165" height="148" rx="15" fill="#30291d" stroke="#d4a017" stroke-width="2"/><text x="506" y="158" fill="#e7bf69" font-size="14" font-weight="700">API LAYER</text><text x="506" y="197" fill="#fff7e8" font-size="19" font-weight="700">Spring Boot</text><text x="506" y="226" fill="#d4ccbb" font-size="13">Controllers</text><text x="506" y="247" fill="#d4ccbb" font-size="13">REST endpoints</text></g>
+<g><rect x="619" y="125" width="165" height="148" rx="15" fill="#30291d" stroke="#d4a017" stroke-width="2"/><text x="701" y="158" fill="#e7bf69" font-size="14" font-weight="700">BUSINESS LOGIC</text><text x="701" y="197" fill="#fff7e8" font-size="19" font-weight="700">Services</text><text x="701" y="226" fill="#d4ccbb" font-size="13">NoteService</text><text x="701" y="247" fill="#d4ccbb" font-size="13">TagService</text></g>
+<g><rect x="814" y="125" width="165" height="148" rx="15" fill="#25271f" stroke="#89905e" stroke-width="2"/><text x="896" y="158" fill="#d7d7a8" font-size="14" font-weight="700">PERSISTENCE</text><text x="896" y="197" fill="#f5f0e8" font-size="18" font-weight="700">Spring Data JPA</text><text x="896" y="226" fill="#c6c1ad" font-size="13">Hibernate ORM</text><text x="896" y="247" fill="#c6c1ad" font-size="13">Repositories</text></g>
+<g><rect x="1009" y="125" width="157" height="148" rx="15" fill="#30291d" stroke="#d4a017" stroke-width="2"/><text x="1087" y="158" fill="#e7bf69" font-size="14" font-weight="700">DATABASE</text><text x="1087" y="202" fill="#fff7e8" font-size="21" font-weight="700">MySQL</text><text x="1087" y="235" fill="#d4ccbb" font-size="13">Notes • Tags</text></g>
+</g>
+<g stroke="#d4a017" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M199 199H223"/><path d="M394 199H418"/><path d="M589 199H613"/><path d="M784 199H808"/><path d="M979 199H1003"/></g>
+<rect x="34" y="324" width="1132" height="108" rx="15" fill="#20212b" stroke="#5b5437"/>
+<text x="58" y="358" fill="#e0b64f" font-family="monospace" font-size="14" letter-spacing="1.3">CURRENT CAPABILITIES</text>
+<g font-family="Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle"><rect x="58" y="378" width="190" height="34" rx="8" fill="#343124" stroke="#9b854d"/><text x="153" y="400" fill="#f5f0e8">Notes CRUD</text><rect x="270" y="378" width="190" height="34" rx="8" fill="#343124" stroke="#9b854d"/><text x="365" y="400" fill="#f5f0e8">Tags</text><rect x="482" y="378" width="190" height="34" rx="8" fill="#343124" stroke="#9b854d"/><text x="577" y="400" fill="#f5f0e8">Title search</text><rect x="694" y="378" width="190" height="34" rx="8" fill="#343124" stroke="#9b854d"/><text x="789" y="400" fill="#f5f0e8">Pagination / sorting</text><rect x="906" y="378" width="230" height="34" rx="8" fill="#343124" stroke="#9b854d"/><text x="1021" y="400" fill="#f5f0e8">Validation / error handling</text></g>
+<text x="42" y="470" fill="#aaa99a" font-family="monospace" font-size="11">AUTHENTICATION AND PRODUCTION DEPLOYMENT ARE NOT IMPLEMENTED IN THIS PROJECT.</text>
+</svg>
