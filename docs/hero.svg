@@ -1,22 +1,22 @@
-&lt;svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title desc"&gt;
-&lt;title id="title"&gt;Second Brain — Personal Knowledge Management&lt;/title&gt;
-&lt;desc id="desc"&gt;A dark graphite and amber banner for a React and Spring Boot knowledge management application.&lt;/desc&gt;
-&lt;defs&gt;
-&lt;linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"&gt;&lt;stop stop-color="#171821"/&gt;&lt;stop offset="1" stop-color="#292a36"/&gt;&lt;/linearGradient&gt;
-&lt;pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"&gt;&lt;path d="M34 0H0V34" fill="none" stroke="#7a8a4e" stroke-opacity=".16"/&gt;&lt;/pattern&gt;
-&lt;/defs&gt;
-&lt;rect width="1200" height="260" rx="20" fill="url(#bg)"/&gt;
-&lt;rect width="1200" height="260" rx="20" fill="url(#grid)"/&gt;
-&lt;rect x="42" y="34" width="168" height="26" rx="13" fill="#343124" stroke="#d4a017"/&gt;
-&lt;text x="126" y="52" text-anchor="middle" fill="#f1d48a" font-family="monospace" font-size="11" letter-spacing="2"&gt;PROJECT / 01&lt;/text&gt;
-&lt;text x="44" y="127" fill="#f5f0e8" font-family="Arial, sans-serif" font-size="58" font-weight="700"&gt;SECOND BRAIN&lt;/text&gt;
-&lt;text x="47" y="166" fill="#d4a017" font-family="monospace" font-size="19" letter-spacing="1.8"&gt;PERSONAL KNOWLEDGE MANAGEMENT&lt;/text&gt;
-&lt;text x="47" y="205" fill="#d6d0c4" font-family="Arial, sans-serif" font-size="17"&gt;Capture notes • Organize ideas • Find knowledge faster&lt;/text&gt;
-&lt;text x="47" y="235" fill="#a8a78f" font-family="monospace" font-size="12" letter-spacing="1.2"&gt;JAVA / SPRING BOOT / REACT / MYSQL&lt;/text&gt;
-&lt;g transform="translate(1000 54)"&gt;
-&lt;rect x="0" y="0" width="144" height="150" rx="18" fill="#20212b" stroke="#d4a017" stroke-width="2"/&gt;
-&lt;path d="M34 24h58l19 19v83H34z" fill="#30303a" stroke="#d4a017" stroke-width="2"/&gt;
-&lt;path d="M92 24v21h19M52 67h42M52 86h42M52 105h29" fill="none" stroke="#e6c46f" stroke-width="4" stroke-linecap="round"/&gt;
-&lt;circle cx="22" cy="126" r="5" fill="#7a8a4e"/&gt;&lt;circle cx="124" cy="16" r="5" fill="#d4a017"/&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
+\u003csvg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title desc"\u003e
+\u003ctitle id="title"\u003eSecond Brain — Personal Knowledge Management\u003c/title\u003e
+\u003cdesc id="desc"\u003eA dark graphite and amber banner for a React and Spring Boot knowledge management application.\u003c/desc\u003e
+\u003cdefs\u003e
+\u003clinearGradient id="bg" x1="0" y1="0" x2="1" y2="1"\u003e\u003cstop stop-color="#171821"/\u003e\u003cstop offset="1" stop-color="#292a36"/\u003e\u003c/linearGradient\u003e
+\u003cpattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"\u003e\u003cpath d="M34 0H0V34" fill="none" stroke="#7a8a4e" stroke-opacity=".16"/\u003e\u003c/pattern\u003e
+\u003c/defs\u003e
+\u003cret width="1200" height="260" rx="20" fill="url(#bg)"/\u003e
+\u003cret width="1200" height="260" rx="20" fill="url(#grid)"/\u003e
+\u003cret x="42" y="34" width="168" height="26" rx="13" fill="#343124" stroke="#d4a017"/\u003e
+\u003ctext x="126" y="52" text-anchor="middle" fill="#f1d48a" font-family="monospace" font-size="11" letter-spacing="2"\u003ePROJECT / 01\u003c/text\u003e
+\u003ctext x="44" y="127" fill="#f5f0e8" font-family="Arial, sans-serif" font-size="58" font-weight="700"\u003eSECOND BRAIN\u003c/text\u003e
+\u003ctext x="47" y="166" fill="#d4a017" font-family="monospace" font-size="19" letter-spacing="1.8"\u003ePERSONAL KNOWLEDGE MANAGEMENT\u003c/text\u003e
+\u003ctext x="47" y="205" fill="#d6d0c4" font-family="Arial, sans-serif" font-size="17"\u003eCapture notes • Organize ideas • Find knowledge faster\u003c/text\u003e
+\u003ctext x="47" y="235" fill="#a8a78f" font-family="monospace" font-size="12" letter-spacing="1.2"\u003eJAVA / SPRING BOOT / REACT / MYSQL\u003c/text\u003e
+\u003cg transform="translate(1000 54)"\u003e
+\u003cret x="0" y="0" width="144" height="150" rx="18" fill="#20212b" stroke="#d4a017" stroke-width="2"/\u003e
+\u003cpath d="M34 24h58l19 19v83H34z" fill="#30303a" stroke="#d4a017" stroke-width="2"/\u003e
+\u003cpath d="M92 24v21h19M52 67h42M52 86h42M52 105h29" fill="none" stroke="#e6c46f" stroke-width="4" stroke-linecap="round"/\u003e
+\u003ccircle cx="22" cy="126" r="5" fill="#7a8a4e"/\u003e\u003ccircle cx="124" cy="16" r="5" fill="#d4a017"/\u003e
+\u003c/g\u003e
+\u003c/svg\u003e
