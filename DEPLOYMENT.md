@@ -97,6 +97,19 @@ Add this environment variable in Vercel → Project Settings → Environment Var
 
 Use the backend base URL without a trailing slash and without an `/api` suffix. Vite inlines `VITE_*` variables at build time, so redeploy the frontend after changing this value.
 
+## Vercel deployment protection troubleshooting
+
+The production frontend URL currently returns a Vercel Authentication redirect to unauthenticated visitors. This is controlled in Vercel project settings; it is not controlled by `vercel.json`.
+
+To keep preview deployments protected while making the production demo public:
+
+1. Open the Vercel dashboard and select the Second Brain frontend project.
+2. Open **Settings → Deployment Protection**.
+3. Under **Vercel Authentication**, set the scope to **Standard Protection**, not **All Deployments**.
+4. Save the setting and test the production URL in a private/incognito browser window.
+
+Standard Protection protects preview/deployment URLs while leaving the production domain publicly accessible. Do not disable protection for all environments unless that is what you intend.
+
 ## 4. CORS
 
 The backend reads `CORS_ALLOWED_ORIGINS` from its environment. Set it in Render to the exact Vercel origin used by the browser, for example:
