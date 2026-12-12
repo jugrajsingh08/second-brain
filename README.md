@@ -4,7 +4,6 @@
 ![Java 17](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?logo=springboot&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
-![License](https://img.shields.io/badge/License-Not%20specified-lightgrey)
 
 ![Second Brain Hero](docs/hero.svg)
 
@@ -42,15 +41,11 @@ The production smoke test verified that the app reports `RUNNING · v1.0.0`, cre
 - **Backend health check** — `GET /health` reports application status and version.
 - **CI checks** — GitHub Actions runs backend tests and a frontend production build.
 
-## Screenshots and Architecture
-
-![Application architecture](docs/architecture.svg)
-
-The repository also includes a project hero graphic at [docs/hero.svg](docs/hero.svg). The live demo is the best way to see the current interface and interact with the application.
-
 ## Architecture
 
 ![Architecture](docs/architecture.svg)
+
+The repository also includes a project hero graphic at [docs/hero.svg](docs/hero.svg). The live demo is the best way to see the current interface and interact with the application.
 
 1. **React + Vite** renders the interface and sends HTTP requests through the API client.
 2. **Spring MVC controllers** expose REST endpoints for notes, tags, and health.
