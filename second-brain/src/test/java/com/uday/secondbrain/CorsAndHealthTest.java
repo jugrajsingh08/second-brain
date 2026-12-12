@@ -13,12 +13,11 @@ import org.springframework.http.ResponseEntity;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Guards the two things a host like Render depends on: a health endpoint and
- * CORS for the separately deployed frontend.
+ * Guards the health endpoint and the configured production frontend CORS origin.
  */
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "app.cors.allowed-origins=https://second-brain.vercel.app"
+        properties = "app.cors.allowed-origins=https://second-brain-uday-e0e2.vercel.app"
 )
 class CorsAndHealthTest {
 
@@ -36,7 +35,7 @@ class CorsAndHealthTest {
     @Test
     void preflightFromConfiguredFrontendOriginIsAllowed() {
         HttpHeaders headers = new HttpHeaders();
-        headers.setOrigin("https://second-brain.vercel.app");
+        headers.setOrigin("https://second-brain-uday-e0e2.vercel.app");
         headers.setAccessControlRequestMethod(HttpMethod.PUT);
         headers.setAccessControlRequestHeaders(java.util.List.of("content-type"));
 
@@ -45,7 +44,7 @@ class CorsAndHealthTest {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getHeaders().getAccessControlAllowOrigin())
-                .isEqualTo("https://second-brain.vercel.app");
+                .isEqualTo("https://second-brain-uday-e0e2.vercel.app");
     }
 
     @Test
