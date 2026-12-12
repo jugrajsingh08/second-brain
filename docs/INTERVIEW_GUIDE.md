@@ -110,6 +110,8 @@ The backend reads allowed browser origins from `CORS_ALLOWED_ORIGINS`. The front
 
 Live app: https://second-brain-uday-e0e2.vercel.app
 
+If the URL shows a Vercel login page to an interviewer, the project's Deployment Protection scope likely includes production. Set it to **Standard Protection** so the production domain stays public while previews remain protected (see [deployment troubleshooting](../DEPLOYMENT.md#vercel-deployment-protection-troubleshooting)).
+
 1. Open the app and point out the backend health indicator.
 2. Show the existing `Java` tag.
 3. Open the `Java Backend Revision` sample note and explain that it is linked to the Java tag.
