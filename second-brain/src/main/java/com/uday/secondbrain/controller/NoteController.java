@@ -1,6 +1,5 @@
 package com.uday.secondbrain.controller;
 import com.uday.secondbrain.dto.UpdateNoteRequest;
-import com.uday.secondbrain.entity.Note;
 import com.uday.secondbrain.service.NoteService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
