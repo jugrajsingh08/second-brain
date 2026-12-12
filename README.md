@@ -1,39 +1,97 @@
 # Second Brain
 
+[![CI](https://github.com/jugrajsingh08/second-brain/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jugrajsingh08/second-brain/actions/workflows/ci.yml)
+![Java 17](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
+![License](https://img.shields.io/badge/License-Not%20specified-lightgrey)
+
 ![Second Brain Hero](docs/hero.svg)
 
-A full-stack personal knowledge management application. Create, organize, search, and manage notes with tags, powered by a React frontend and a Java Spring Boot backend backed by MySQL-compatible storage.
+**A full-stack personal knowledge management app for capturing, organizing, and finding notes.** The React interface talks to a Java 17 / Spring Boot REST API, which persists notes and tags in a MySQL-compatible database.
+
+<p align="center">
+  <a href="https://second-brain-uday-e0e2.vercel.app"><strong>🚀 Open Live Demo</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://second-brain-87gv.onrender.com/health">Backend Health</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/jugrajsingh08/second-brain">Source Code</a>
+</p>
+
+> **Live demo note:** The demo uses one shared public workspace. It has no user authentication yet, so anyone with the URL can create, read, update, or delete shared notes. Please use demo content only—never enter passwords, private notes, or personal information.
+
+## Live Demo
+
+| Part | URL | What it does |
+| --- | --- | --- |
+| Frontend | [second-brain-uday-e0e2.vercel.app](https://second-brain-uday-e0e2.vercel.app) | React + Vite web application |
+| Backend health | [second-brain-87gv.onrender.com/health](https://second-brain-87gv.onrender.com/health) | Spring Boot health response |
+| API | [second-brain-87gv.onrender.com](https://second-brain-87gv.onrender.com) | Notes and tags REST endpoints |
+
+The production smoke test verified that the app reports `RUNNING · v1.0.0`, creates a tag and a tagged note, retains them after a page refresh, and finds the note through content search.
+
+**Demo record currently available:** the `Java` tag and a note titled `Java Backend Revision`. The note demonstrates tag association, persistence, and searching for the phrase `dependency injection`.
 
 ## Features
 
-- **Notes CRUD** — create, view, update, and delete notes
-- **Tags** — create tags, save them in the database, and associate them with notes
-- **Search** — case-insensitive search across note titles and content
-- **Sorting & Pagination** — configurable page size and sort order
-- **Validation** — request validation, unknown-tag checks, duplicate-tag checks, and centralized exception handling
-- **Health Endpoint** — backend health check at `/health`
+- **Notes CRUD** — create, list, update, and delete notes.
+- **Tags** — create tags and associate multiple tags with a note.
+- **Content search** — case-insensitive search across note titles and content.
+- **Pagination and sorting** — server-side pagination with configurable sort order.
+- **Validation and error handling** — request validation, duplicate/unknown-tag checks, and centralized exception handling.
+- **Backend health check** — `GET /health` reports application status and version.
+- **CI checks** — GitHub Actions runs backend tests and a frontend production build.
+
+## Screenshots and Architecture
+
+![Application architecture](docs/architecture.svg)
+
+The repository also includes a project hero graphic at [docs/hero.svg](docs/hero.svg). The live demo is the best way to see the current interface and interact with the application.
 
 ## Architecture
 
 ![Architecture](docs/architecture.svg)
 
-1. React UI runs as a Vite application
-2. Vite proxies `/api` requests to Spring Boot during local development
-3. Spring MVC controllers receive note and tag requests
-4. Service classes implement the application rules
-5. Spring Data JPA / Hibernate maps entities to relational tables
-6. MySQL stores notes, tags, and their many-to-many relationship
+1. **React + Vite** renders the interface and sends HTTP requests through the API client.
+2. **Spring MVC controllers** expose REST endpoints for notes, tags, and health.
+3. **Service classes** implement note/tag workflows and resolve tag IDs into database entities.
+4. **Spring Data JPA + Hibernate** map Java entities to relational tables.
+5. **MySQL-compatible TiDB** stores notes, tags, and the many-to-many association.
+6. **Vercel and Render** host the frontend and Dockerized backend separately.
+
+### Data model
+
+- A `Note` stores a title and content.
+- A `Tag` stores a name.
+- Notes and tags have a **many-to-many** relationship, represented through the `note_tags` join table.
+- The API accepts tag IDs when creating or updating a note; the service resolves and validates those IDs before saving.
 
 ## Tech Stack
 
 | Layer | Technology |
-|-------|-----------|
+| --- | --- |
 | Frontend | React 19, Vite, JavaScript, CSS |
-| Backend | Java 17, Spring Boot 3.5, Spring MVC, Spring Data JPA, Hibernate |
-| Database | MySQL (MySQL-compatible TiDB Cloud Starter can be used for a free hosted demo) |
+| Backend | Java 17, Spring Boot 3.5, Spring MVC |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | MySQL-compatible TiDB Cloud |
 | Validation | Jakarta Bean Validation |
-| Testing | JUnit 5, Spring Boot Test, H2 in-memory database |
-| Build & deploy | Maven Wrapper, Docker, Vercel, Render |
+| Testing | JUnit 5, Spring Boot Test, H2 (test scope) |
+| Build and deployment | Maven Wrapper, Docker, GitHub Actions, Vercel, Render |
+
+## API Endpoints
+
+Base URL: `https://second-brain-87gv.onrender.com`
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Health and version response |
+| GET | `/notes?page=0&size=6&sort=id,desc` | List notes with pagination and sorting |
+| POST | `/notes` | Create a note |
+| PUT | `/notes/{id}` | Update a note |
+| DELETE | `/notes/{id}` | Delete a note |
+| GET | `/notes/search?keyword=...` | Case-insensitive search across title and content |
+| GET | `/tags` | List tags |
+| POST | `/tags` | Create a tag |
 
 ## Run Locally
 
@@ -56,7 +114,7 @@ cd second-brain
 CREATE DATABASE second_brain;
 ```
 
-The backend defaults to username `root` and an empty password. Set your local environment variables if your MySQL setup uses different credentials:
+The backend defaults to username `root` and an empty password. Set local environment variables if your MySQL setup uses different credentials.
 
 **Windows PowerShell**
 
@@ -71,6 +129,8 @@ $env:DB_PASSWORD="your-local-password"
 export DB_USERNAME=root
 export DB_PASSWORD=your-local-password
 ```
+
+Never commit real database credentials to Git.
 
 ### 3. Run the backend
 
@@ -102,33 +162,20 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`. When `VITE_API_BASE_URL` is unset, Vite proxies `/api/*` to the local Spring Boot backend.
+Open `http://localhost:5173`. During local development, the Vite proxy forwards `/api/*` to the local Spring Boot backend.
 
-## API Endpoints
+## Tests and Continuous Integration
 
-| Method | Endpoint | Purpose |
-|--------|----------|---------|
-| GET | `/health` | Health check |
-| GET | `/notes?page=0&size=6&sort=id,desc` | List notes with pagination and sorting |
-| POST | `/notes` | Create a note |
-| PUT | `/notes/{id}` | Update a note |
-| DELETE | `/notes/{id}` | Delete a note |
-| GET | `/notes/search?keyword=...` | Search note titles and content (case-insensitive) |
-| GET | `/tags` | List all tags |
-| POST | `/tags` | Create a tag |
-
-## Tests
-
-Run the backend test suite (it uses an in-memory H2 database and does not require a local MySQL server):
+Run backend tests (the test profile uses H2 and does not require a local MySQL server):
 
 ```bash
 cd second-brain
 ./mvnw test
 ```
 
-The tests cover application startup, health responses, CORS preflight behavior, note creation and retrieval, tag associations, search, pagination, validation, duplicate tags, note updates, tag removal, deletion, and missing-note responses.
+The backend test suite covers health and application startup, note/tag workflows, validation, search, pagination, associations, updates, and deletion.
 
-The frontend production build can be checked with:
+Check the frontend production build:
 
 ```bash
 cd frontend
@@ -136,19 +183,30 @@ npm ci
 npm run build
 ```
 
-GitHub Actions runs the backend tests and frontend build on pushes to `main` and `jugraj-*` branches, and on pull requests targeting `main`.
+GitHub Actions runs both backend tests and the frontend build on pushes to `main` and `jugraj-*` branches, and on pull requests targeting `main`.
 
 ## Deployment
 
-Deployment instructions for a Render Docker backend and Vercel frontend are in [DEPLOYMENT.md](DEPLOYMENT.md).
+The live project uses:
+
+- **Vercel** for the React frontend (`frontend` root directory).
+- **Render** for the Spring Boot Docker web service (`second-brain` root directory).
+- **TiDB Cloud** for MySQL-compatible persistent storage.
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for environment variables, CORS configuration, and deployment steps.
 
 ## Current Scope and Limitations
 
-- No user authentication or authorization is implemented. The deployed demo is shared: anyone with its public URL can create, update, or delete notes. Do not enter private or sensitive information.
-- The free Render web service can spin down after inactivity, so the first request may be delayed while it starts.
-- The demo requires an external MySQL-compatible database; the free Render filesystem is not used for database storage.
-- Swagger / OpenAPI documentation and database migration tooling are not included.
+- **No authentication or user authorization:** the deployed app is one shared workspace. Anyone who can reach the public API can read and modify its notes.
+- **Demo data only:** do not store private, confidential, or sensitive information.
+- **Free hosting behavior:** the Render free web service may spin down after inactivity, so the first request can be slower while it wakes.
+- **External database:** persistent data is stored in TiDB, not on the Render container filesystem.
+- **Not implemented:** per-user workspaces, authentication, role-based access, and database migration tooling.
+
+## Interview Preparation
+
+See [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) for the project walkthrough, architecture explanation, important implementation decisions, and questions to practise.
 
 ## Author
 
-**Jugraj Singh** — [GitHub](https://github.com/jugrajsingh08)
+**Jugraj Singh** · [GitHub](https://github.com/jugrajsingh08) · [LinkedIn](https://www.linkedin.com/in/jugrajsingh08/)
