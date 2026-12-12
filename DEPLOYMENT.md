@@ -1,65 +1,78 @@
 # Deploying Second Brain
 
-Frontend: **Vercel** (static Vite build) · Backend: **Render** (Docker web service) · Database: **MySQL**
+Frontend: **Vercel** (static Vite build) · Backend: **Render** (Docker web service) · Database: **MySQL-compatible TiDB Cloud Starter**
 
-The backend reads every environment-specific value from environment variables, so the same build
-runs locally and in production.
+This guide keeps the demo on free tiers. Plan availability and quotas can change, so check the provider's current dashboard before creating resources.
 
-## 1. Database
+## 1. Create the database (TiDB Cloud Starter)
 
-The backend needs a MySQL database reachable from Render.
+TiDB Cloud Starter offers a MySQL-compatible connection and a free usage quota for eligible Starter instances. The current quota for each of the first five eligible instances in an organization is 5 GiB row storage, 5 GiB columnar storage, and 50 million Request Units per month. Once the free quota is reached, new connections can be restricted until the quota resets or the instance's spending limit is changed. **Leave the monthly spending limit unset** to avoid enabling usage-based charges.
 
-**Option A — MySQL on Render (private service + disk).** Create a Render *Private Service* from the
-`mysql` Docker image (`mysql:8.4`) with a persistent disk mounted at `/var/lib/mysql`, and these
-environment variables:
+Official references:
+- [TiDB Cloud Starter limits and quotas](https://docs.pingcap.com/tidbcloud/serverless-limitations/)
+- [Connect to TiDB with JDBC](https://docs.pingcap.com/developer/dev-guide-sample-application-java-jdbc/)
 
-| Key | Value |
-| --- | --- |
-| `MYSQL_DATABASE` | `second_brain` |
-| `MYSQL_USER` | `second_brain` |
-| `MYSQL_PASSWORD` | a strong password |
-| `MYSQL_ROOT_PASSWORD` | a strong password |
+Steps:
 
-It is only reachable from other Render services, at an internal address such as
-`second-brain-mysql:3306`. MySQL on Render is a paid private service.
+1. Create a TiDB Cloud Starter instance and choose **MySQL-compatible** mode.
+2. Choose a region close to the Render service (Singapore, when available).
+3. Open the instance's SQL editor and create the application database:
 
-**Option B — managed MySQL elsewhere** (Aiven, Railway, PlanetScale-compatible providers, etc.).
-Copy the public connection details and add `?sslMode=REQUIRED` to the JDBC URL.
+   ```sql
+   CREATE DATABASE second_brain;
+   ```
 
-## 2. Backend on Render
+4. Open **Connect** and copy the host, port, username, and generated password. TiDB Cloud Starter requires TLS.
+5. Keep the host and credentials private. Do not commit them to GitHub or put them in frontend environment variables.
 
-Create a **Web Service** from this repository.
+Use a JDBC URL in this format (replace the host with the value shown by TiDB):
+
+```text
+jdbc:mysql://<TIDB_HOST>:4000/second_brain?sslMode=VERIFY_IDENTITY
+```
+
+## 2. Deploy the backend on Render
+
+Create a **Web Service** from the `jugrajsingh08/second-brain` GitHub repository.
 
 | Setting | Value |
 | --- | --- |
-| Language / Runtime | **Docker** |
+| Runtime | **Docker** |
+| Branch | `main` |
 | Root Directory | `second-brain` |
 | Dockerfile Path | `Dockerfile` |
 | Health Check Path | `/health` |
+| Region | Singapore (or the closest available region) |
+| Instance Type | Free |
 
-Environment variables:
+The Dockerfile builds the Spring Boot application with Java 17 and runs the packaged JAR.
 
-| Key | Example / notes |
+Set these environment variables in Render:
+
+| Key | Value |
 | --- | --- |
-| `DB_URL` | `jdbc:mysql://second-brain-mysql:3306/second_brain` (internal, Option A) or the provider's host with `?sslMode=REQUIRED` |
-| `DB_USERNAME` | `second_brain` |
-| `DB_PASSWORD` | the password from step 1 |
-| `CORS_ALLOWED_ORIGINS` | `https://your-app.vercel.app` (comma-separate several) |
-| `DDL_AUTO` | optional, defaults to `update`; set `validate` after the schema is settled |
-| `DB_POOL_SIZE` | optional, defaults to `5` |
+| `DB_URL` | `jdbc:mysql://<TIDB_HOST>:4000/second_brain?sslMode=VERIFY_IDENTITY` |
+| `DB_USERNAME` | Username from the TiDB Connect dialog |
+| `DB_PASSWORD` | Generated TiDB password |
+| `DB_POOL_SIZE` | `2` |
+| `DDL_AUTO` | `update` |
+| `CORS_ALLOWED_ORIGINS` | Add the exact Vercel frontend origin after it is deployed |
 
-Do **not** set `PORT`: Render injects it, and the app binds to it automatically.
+Do not set `PORT`; Render injects it and the Spring Boot application reads it automatically.
 
-Verify after the first deploy:
+Render Free web services spin down after 15 minutes without inbound traffic and can take about a minute to wake. Their local filesystem is ephemeral, so the database must remain on the external TiDB service. See [Render's free instance limitations](https://render.com/docs/free).
 
-```bash
-curl https://your-service.onrender.com/health
-# {"message":"Welcome to Second Brain", ... "status":"RUNNING" ...}
+After deployment, test:
+
+```text
+https://<your-render-service>.onrender.com/health
 ```
 
-## 3. Frontend on Vercel
+The response should contain `"status":"RUNNING"`.
 
-Import the repository in Vercel and set:
+## 3. Deploy the frontend on Vercel
+
+Import the same GitHub repository in Vercel and configure:
 
 | Setting | Value |
 | --- | --- |
@@ -67,38 +80,34 @@ Import the repository in Vercel and set:
 | Framework Preset | Vite |
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
-| Environment Variable | `VITE_API_BASE_URL=https://your-service.onrender.com` |
 
-The value is the backend base URL with **no trailing slash and no `/api` suffix**. It is baked in at
-build time, so change it and redeploy if the backend URL changes. The Vite dev proxy is only used
-when the variable is unset.
+Add this environment variable:
 
-After Vercel gives you a domain, put it in the backend's `CORS_ALLOWED_ORIGINS` and redeploy the
-backend, otherwise the browser blocks the API calls.
+| Key | Value |
+| --- | --- |
+| `VITE_API_BASE_URL` | `https://<your-render-service>.onrender.com` |
 
-## Local development
+The value is the backend base URL with no trailing slash and no `/api` suffix. It is baked into the frontend at build time, so redeploy the frontend after changing it.
 
-```bash
-# backend
-cd second-brain
-DB_PASSWORD=yourpassword ./mvnw spring-boot:run
+## 4. Allow the deployed frontend in CORS
 
-# frontend (leave VITE_API_BASE_URL unset to use the /api proxy)
-cd frontend
-npm install
-npm run dev
+After Vercel gives you the deployed domain, return to Render and set:
+
+```text
+CORS_ALLOWED_ORIGINS=https://<your-vercel-project>.vercel.app
 ```
 
-Backend tests use an in-memory H2 database, so `./mvnw test` needs no MySQL:
+Use the exact origin (scheme and hostname only; no trailing slash or path), then redeploy the backend.
 
-```bash
-cd second-brain && ./mvnw test
-```
+## 5. Verify the deployed application
 
-## Notes and limitations
+1. Open the Vercel URL.
+2. Confirm the header reports the backend as `RUNNING`.
+3. Create a test tag and a test note.
+4. Refresh the page and confirm the note and tag are still present.
+5. Edit the note, search for it, and delete it.
+6. Open the Render `/health` endpoint directly.
 
-- Render free web services spin down after ~15 minutes idle; the first request afterwards can take
-  ~30-60 seconds while the container starts.
-- `DDL_AUTO=update` lets Hibernate create/alter tables. It is convenient while the schema evolves but
-  is not a migration tool — switch to `validate` plus real migrations when the schema is stable.
-- There is no authentication yet. Anyone with the URL can read and write notes.
+## Important security limitation
+
+Second Brain currently has no login or user authorization. Its public API allows anyone who can reach the service to create, read, update, and delete the shared notes. Treat it as a public portfolio demo only; do not store private or sensitive information. Add authentication before using it for personal notes or real users.
