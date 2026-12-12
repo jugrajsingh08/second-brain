@@ -198,9 +198,9 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for environment variables, CORS configuration
 - **External database:** persistent data is stored in TiDB, not on the Render container filesystem.
 - **Not implemented:** per-user workspaces, authentication, role-based access, and database migration tooling.
 
-## Interview Preparation
+## Technical Documentation
 
-See [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) for the project walkthrough, architecture explanation, important implementation decisions, and questions to practise.
+See [docs/PROJECT_WALKTHROUGH.md](docs/PROJECT_WALKTHROUGH.md) for the implementation overview, architecture and request flow, data model, API behavior, deployment configuration, testing approach, and current scope.
 
 ## Author
 
