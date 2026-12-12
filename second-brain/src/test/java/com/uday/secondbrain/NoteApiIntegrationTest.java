@@ -10,6 +10,9 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import com.uday.secondbrain.repository.NoteRepository;
+import com.uday.secondbrain.repository.TagRepository;
+
 import java.util.List;
 import java.util.Map;
 
