@@ -47,6 +47,8 @@ The production smoke test verified that the app reports `RUNNING · v1.0.0`, cre
 
 The repository also includes a project hero graphic at [docs/hero.svg](docs/hero.svg). The live demo is the best way to see the current interface and interact with the application.
 
+For interview preparation, see the [implementation-based Interview Guide](docs/INTERVIEW_GUIDE.md), covering architecture, data modeling, API design, testing, deployment, and limitations.
+
 1. **React + Vite** renders the interface and sends HTTP requests through the API client.
 2. **Spring MVC controllers** expose REST endpoints for notes, tags, and health.
 3. **Service classes** implement note/tag workflows and resolve tag IDs into database entities.
