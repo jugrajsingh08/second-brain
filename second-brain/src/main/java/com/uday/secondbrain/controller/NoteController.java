@@ -42,7 +42,7 @@ public class NoteController {
     }
     @GetMapping("/notes/search")
     public List<NoteResponse> searchNotes(@RequestParam String keyword) {
-        return noteService.searchByTitle(keyword)
+        return noteService.searchNotes(keyword)
                 .stream()
                 .map(NoteResponse::new)
                 .toList();

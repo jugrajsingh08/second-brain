@@ -307,7 +307,7 @@ export default function App() {
                 onChange={(event) =>
                   setKeyword(event.target.value)
                 }
-                placeholder="Search notes by title"
+                placeholder="Search notes by title or content"
                 aria-label="Search notes by title"
               />
 

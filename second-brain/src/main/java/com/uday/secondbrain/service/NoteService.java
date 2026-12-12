@@ -112,8 +112,8 @@ public class NoteService {
         }
     }
 
-    public List<Note> searchByTitle(String keyword) {
-        return noteRepository.findByTitleContaining(keyword);
+    public List<Note> searchNotes(String keyword) {
+        return noteRepository.findByTitleContainingIgnoreCaseOrContentContainingIgnoreCase(keyword, keyword);
     }
 
     public Page<Note> getAllNotes(Pageable pageable) {
