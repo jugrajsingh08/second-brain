@@ -6,7 +6,7 @@ React + Vite client for the Second Brain Spring Boot API.
 
 - Backend health status from `GET /`
 - Paginated note list from `GET /notes` with sorting
-- Title search via `GET /notes/search?keyword=`
+- Case-insensitive title and content search via `GET /notes/search?keyword=`
 - Create (`POST /notes`), update (`PUT /notes/{id}`), and delete (`DELETE /notes/{id}`) notes
 - Load existing tags via `GET /tags`
 - Create tags via `POST /tags`

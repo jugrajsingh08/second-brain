@@ -77,6 +77,25 @@ class NotesApiIntegrationTest {
     }
 
     @Test
+    void searchesNoteContentCaseInsensitively() {
+        restTemplate.postForEntity(
+                "/notes",
+                Map.of(
+                        "title", "Meeting notes",
+                        "content", "Review Hibernate performance",
+                        "tagIds", List.of()),
+                JsonNode.class);
+
+        ResponseEntity<JsonNode> response = restTemplate.getForEntity(
+                "/notes/search?keyword=HIBERNATE", JsonNode.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody().size()).isEqualTo(1);
+        assertThat(response.getBody().get(0).path("title").asText())
+                .isEqualTo("Meeting notes");
+    }
+
+    @Test
     void rejectsBlankNotesAndUnknownTagIdsWithoutSaving() {
         ResponseEntity<String> blankNoteResponse = restTemplate.postForEntity(
                 "/notes",

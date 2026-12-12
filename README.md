@@ -8,7 +8,7 @@ A full-stack personal knowledge management application. Create, organize, search
 
 - **Notes CRUD** — create, view, update, and delete notes
 - **Tags** — create tags, save them in the database, and associate them with notes
-- **Search** — search notes by title keyword
+- **Search** — case-insensitive search across note titles and content
 - **Sorting & Pagination** — configurable page size and sort order
 - **Validation** — request validation, unknown-tag checks, duplicate-tag checks, and centralized exception handling
 - **Health Endpoint** — backend health check at `/health`
@@ -113,7 +113,7 @@ Open `http://localhost:5173`. When `VITE_API_BASE_URL` is unset, Vite proxies `/
 | POST | `/notes` | Create a note |
 | PUT | `/notes/{id}` | Update a note |
 | DELETE | `/notes/{id}` | Delete a note |
-| GET | `/notes/search?keyword=...` | Search notes by title |
+| GET | `/notes/search?keyword=...` | Search note titles and content (case-insensitive) |
 | GET | `/tags` | List all tags |
 | POST | `/tags` | Create a tag |
 
