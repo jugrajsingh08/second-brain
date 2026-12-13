@@ -17,6 +17,9 @@ import './App.css'
 
 const PAGE_SIZE = 6
 
+// Production is always a read-only public demo. Local development stays writable.
+const readOnlyDemo = import.meta.env.PROD || import.meta.env.VITE_DEMO_READ_ONLY === 'true'
+
 const SORT_OPTIONS = [
   { value: 'id,desc', label: 'Newest first' },
   { value: 'id,asc', label: 'Oldest first' },
@@ -294,6 +297,13 @@ export default function App() {
         </div>
       </header>
 
+      {readOnlyDemo && (
+        <aside className="demo-readonly-notice" role="status">
+          <strong>Read-only demo</strong>
+          <span>Explore sample notes, tags and search. Editing and deletion are disabled in this public preview.</span>
+        </aside>
+      )}
+
       <div className="layout">
         <main className="main">
           <section className="card toolbar">
@@ -367,7 +377,9 @@ export default function App() {
             <p className="empty">
               {activeKeyword
                 ? 'No notes match that title.'
-                : 'No notes yet. Write your first one below.'}
+                : readOnlyDemo
+                  ? 'No sample notes are available yet.'
+                  : 'No notes yet. Write your first one below.'}
             </p>
           ) : (
             <ul className="note-grid">
@@ -389,23 +401,25 @@ export default function App() {
                     </div>
                   )}
 
-                  <div className="note-actions">
-                    <button
-                      type="button"
-                      className="button ghost"
-                      onClick={() => handleEdit(note)}
-                    >
-                      Edit
-                    </button>
+                  {!readOnlyDemo && (
+                    <div className="note-actions">
+                      <button
+                        type="button"
+                        className="button ghost"
+                        onClick={() => handleEdit(note)}
+                      >
+                        Edit
+                      </button>
 
-                    <button
-                      type="button"
-                      className="button danger"
-                      onClick={() => handleDelete(note)}
-                    >
-                      Delete
-                    </button>
-                  </div>
+                      <button
+                        type="button"
+                        className="button danger"
+                        onClick={() => handleDelete(note)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
@@ -446,18 +460,21 @@ export default function App() {
               </nav>
             )}
 
-          <NoteForm
-            key={editingNote?.id ?? 'new'}
-            editingNote={editingNote}
-            tags={tags}
-            saving={saving}
-            error={saveError}
-            onSave={handleSave}
-            onCancel={() => setEditingNote(null)}
-          />
+          {!readOnlyDemo && (
+            <NoteForm
+              key={editingNote?.id ?? 'new'}
+              editingNote={editingNote}
+              tags={tags}
+              saving={saving}
+              error={saveError}
+              onSave={handleSave}
+              onCancel={() => setEditingNote(null)}
+            />
+          )}
         </main>
 
         <TagPanel
+          readOnly={readOnlyDemo}
           tags={tags}
           error={tagError}
           onCreate={handleCreateTag}
