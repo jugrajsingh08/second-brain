@@ -3,6 +3,7 @@ import com.uday.secondbrain.entity.Note;
 import com.uday.secondbrain.entity.Tag;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class NoteResponse {
     private Long id;
@@ -13,7 +14,7 @@ public class NoteResponse {
         this.id = note.getId();
         this.title = note.getTitle();
         this.content = note.getContent();
-        this.tags = note.getTags() == null ? List.of() : note.getTags();
+        this.tags = note.getTags() == null ? List.of() : new ArrayList<>(note.getTags());
     }
 
     public Long getId() {

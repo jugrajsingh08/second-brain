@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import com.uday.secondbrain.dto.NoteResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -30,12 +32,13 @@ public class NoteService {
         this.tagRepository = tagRepository;
     }
 
-    public Note createNote(CreateNoteRequest request) {
+    @Transactional
+    public NoteResponse createNote(CreateNoteRequest request) {
         Note note = new Note();
         note.setTitle(request.getTitle());
         note.setContent(request.getContent());
         note.setTags(resolveTags(request.getTagIds()));
-        return noteRepository.save(note);
+        return new NoteResponse(noteRepository.save(note));
     }
 
     // Turns tag ids into entities. Unknown ids are rejected instead of being
@@ -73,7 +76,8 @@ public class NoteService {
         return noteRepository.findAll();
     }
 
-    public Note updateNote(Long id, UpdateNoteRequest request) {
+    @Transactional
+    public NoteResponse updateNote(Long id, UpdateNoteRequest request) {
 
         Optional<Note> existingNote =
                 noteRepository.findById(id);
@@ -91,7 +95,7 @@ public class NoteService {
                 foundNote.setTags(resolveTags(request.getTagIds()));
             }
 
-            return noteRepository.save(foundNote);
+            return new NoteResponse(noteRepository.save(foundNote));
         }
 
         throw new NoteNotFoundException("Note not found");
@@ -112,11 +116,17 @@ public class NoteService {
         }
     }
 
-    public List<Note> searchNotes(String keyword) {
-        return noteRepository.findByTitleContainingIgnoreCaseOrContentContainingIgnoreCase(keyword, keyword);
+    @Transactional(readOnly = true)
+    public List<NoteResponse> searchNotes(String keyword) {
+        return noteRepository.findByTitleContainingIgnoreCaseOrContentContainingIgnoreCase(keyword, keyword)
+                .stream()
+                .map(NoteResponse::new)
+                .toList();
     }
 
-    public Page<Note> getAllNotes(Pageable pageable) {
-        return noteRepository.findAll(pageable);
+    @Transactional(readOnly = true)
+    public Page<NoteResponse> getAllNotes(Pageable pageable) {
+        return noteRepository.findAll(pageable)
+                .map(NoteResponse::new);
     }
 }
