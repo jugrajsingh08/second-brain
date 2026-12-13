@@ -17,7 +17,7 @@
   <a href="https://github.com/jugrajsingh08/second-brain">Source Code</a>
 </p>
 
-> **Live demo note:** The demo uses one shared public workspace. It has no user authentication yet, so anyone with the URL can create, read, update, or delete shared notes. Please use demo content only—never enter passwords, private notes, or personal information.
+> **Live demo note:** The hosted production demo is read-only. Visitors can browse notes, search by title or content, sort, paginate, and view tags. Create, update, and delete requests are blocked by the backend. The demo has no user accounts or private workspaces, so do not enter personal or confidential information.
 
 ## Live Demo
 
@@ -111,13 +111,14 @@ cd second-brain
 CREATE DATABASE second_brain;
 ```
 
-The backend defaults to username `root` and an empty password. Set local environment variables if your MySQL setup uses different credentials.
+The backend defaults to username `root` and an empty password. Set local environment variables if your MySQL setup uses different credentials. To enable note/tag writes during local development, set `DEMO_READ_ONLY=false`; the default is read-only.
 
 **Windows PowerShell**
 
 ```powershell
 $env:DB_USERNAME="root"
 $env:DB_PASSWORD="your-local-password"
+$env:DEMO_READ_ONLY="false"
 ```
 
 **macOS / Linux**
@@ -125,6 +126,7 @@ $env:DB_PASSWORD="your-local-password"
 ```bash
 export DB_USERNAME=root
 export DB_PASSWORD=your-local-password
+export DEMO_READ_ONLY=false
 ```
 
 Never commit real database credentials to Git.
@@ -194,7 +196,8 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for environment variables, CORS configuration
 
 ## Current Scope and Limitations
 
-- **No authentication or user authorization:** the deployed app is one shared workspace. Anyone who can reach the public API can read and modify its notes.
+- **Read-only public demo:** the production UI hides editing controls, and the backend rejects write methods. The existing sample notes and tags remain visible to every visitor.
+- **No authentication or user authorization:** this is one shared demo workspace, not a private multi-user notes service.
 - **Demo data only:** do not store private, confidential, or sensitive information.
 - **Free hosting behavior:** the Render free web service may spin down after inactivity, so the first request can be slower while it wakes.
 - **External database:** persistent data is stored in TiDB, not on the Render container filesystem.

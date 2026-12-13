@@ -11,7 +11,7 @@
 
 The production smoke test verified the backend health response, tag creation, note creation with a tag, persistence after a browser refresh, and search by note content.
 
-**The live app is a shared public demo. It does not have login or per-user data isolation. Do not store private or sensitive information.**
+**The live app is a shared public, read-only demo. Visitors can browse and search notes; the backend rejects create, update, and delete requests. It does not have login or per-user data isolation. Do not store private or sensitive information.**
 
 ## 1. Database — TiDB Cloud Starter
 
@@ -64,6 +64,9 @@ Configure these variables in Render → service → Environment:
 | `DB_POOL_SIZE` | `2` |
 | `DDL_AUTO` | `update` |
 | `CORS_ALLOWED_ORIGINS` | Exact Vercel origin(s), comma-separated |
+| `DEMO_READ_ONLY` | `true` |
+
+`DEMO_READ_ONLY` defaults to `true` in the application even if the environment variable is absent. The production API therefore rejects `POST`, `PUT`, `PATCH`, and `DELETE` with HTTP 403. Do not change this to `false` on the public Render service. For local development only, set `DEMO_READ_ONLY=false` to re-enable CRUD.
 
 Do not set `PORT` manually. Do not commit actual database credentials.
 
@@ -105,10 +108,10 @@ To keep preview deployments protected while making the production demo public:
 
 1. Open the Vercel dashboard and select the Second Brain frontend project.
 2. Open **Settings → Deployment Protection**.
-3. Under **Vercel Authentication**, set the scope to **Standard Protection**, not **All Deployments**.
+3. Under **Vercel Authentication**, set the scope to **Preview**, not **All Deployments**.
 4. Save the setting and test the production URL in a private/incognito browser window.
 
-Standard Protection protects preview/deployment URLs while leaving the production domain publicly accessible. Do not disable protection for all environments unless that is what you intend.
+This keeps preview deployments protected while allowing the production URL to be viewed without a Vercel login. The API is independently read-only, so anonymous visitors cannot modify the shared sample workspace.
 
 ## 4. CORS
 
@@ -135,7 +138,7 @@ The live demo currently contains this sample note and tag. Edit and delete endpo
 
 ## Security and operating limitations
 
-- There is currently no login, authentication, authorization, or per-user workspace isolation. The public API allows anyone who can reach it to read and modify the shared demo data.
+- There is no login, user authentication, or per-user workspace isolation. The production API is read-only: `GET`, `HEAD`, and `OPTIONS` are allowed, while all other HTTP methods are rejected.
 - Use only synthetic demo content. Never store credentials, private notes, or personal information.
 - Do not expose `DB_PASSWORD` in frontend settings, screenshots, issue reports, or Git history.
 - TiDB credentials belong only in Render environment variables.
