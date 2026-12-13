@@ -4,10 +4,10 @@
 
 const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
 const BASE_URL = configuredBaseUrl
-  ? configuredBaseUrl.replace(/\/+$/, '')
-  : import.meta.env.DEV
-    ? '/api'
-    : null
+ ? configuredBaseUrl.replace(/\/+$/, '')
+ : import.meta.env.DEV
+ ? '/api'
+ : null
 
 async function request(path, options = {}) {
   if (!BASE_URL) {
@@ -17,10 +17,10 @@ async function request(path, options = {}) {
   }
 
   const response = await fetch(`${BASE_URL}${path}`, {
-    ...options,
+ ...options,
     headers: {
       'Content-Type': 'application/json',
-      ...options.headers,
+ ...options.headers,
     },
   })
 
@@ -67,7 +67,7 @@ async function request(path, options = {}) {
 }
 
 export function getHealth() {
-  return request('/')
+  return request('/health')
 }
 
 export function listNotes({ page = 0, size = 6, sort = 'id,desc' } = {}) {
