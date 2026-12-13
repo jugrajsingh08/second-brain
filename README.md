@@ -27,7 +27,7 @@
 | Backend health | [second-brain-87gv.onrender.com/health](https://second-brain-87gv.onrender.com/health) | Spring Boot health response |
 | API | [second-brain-87gv.onrender.com](https://second-brain-87gv.onrender.com) | Notes and tags REST endpoints |
 
-The production smoke test verified that the app reports `RUNNING · v1.0.0`, creates a tag and a tagged note, retains them after a page refresh, and finds the note through content search.
+**Public production smoke test (2026-12-13):** `GET /health` reports `RUNNING · v1.0.0`; `GET /tags` returns the sample `Java` tag; `GET /notes?page=0&size=6&sort=id,desc` returns the `Java Backend Revision` note with its associated tag; and `GET /notes/search?keyword=dependency` finds that note. These are read-only production checks. Create, update, and delete workflows are intentionally disabled on the shared hosted demo and remain available for local development and automated tests.
 
 **Demo record currently available:** the `Java` tag and a note titled `Java Backend Revision`. The note demonstrates tag association, persistence, and searching for the phrase `dependency injection`.
 
@@ -83,12 +83,12 @@ Base URL: `https://second-brain-87gv.onrender.com`
 | --- | --- | --- |
 | GET | `/health` | Health and version response |
 | GET | `/notes?page=0&size=6&sort=id,desc` | List notes with pagination and sorting |
-| POST | `/notes` | Create a note |
-| PUT | `/notes/{id}` | Update a note |
-| DELETE | `/notes/{id}` | Delete a note |
+| POST | `/notes` | Create a note (local development; blocked on the hosted read-only demo) |
+| PUT | `/notes/{id}` | Update a note (local development; blocked on the hosted read-only demo) |
+| DELETE | `/notes/{id}` | Delete a note (local development; blocked on the hosted read-only demo) |
 | GET | `/notes/search?keyword=...` | Case-insensitive search across title and content |
 | GET | `/tags` | List tags |
-| POST | `/tags` | Create a tag |
+| POST | `/tags` | Create a tag (local development; blocked on the hosted read-only demo) |
 
 ## Run Locally
 
