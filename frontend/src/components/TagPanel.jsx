@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 
-export default function TagPanel({ tags, error, onCreate }) {
+export default function TagPanel({ tags, error, onCreate, readOnly = false }) {
   const [name, setName] = useState('')
   const [saving, setSaving] = useState(false)
   const [formError, setFormError] = useState('')
@@ -44,9 +44,14 @@ export default function TagPanel({ tags, error, onCreate }) {
   return (
     <aside className="card tag-panel">
       <h2>Tags</h2>
-      <p className="muted">Tags are saved in the database and shared by all notes.</p>
+      <p className="muted">
+        {readOnly
+          ? 'Browse the tags used by the sample notes.'
+          : 'Tags are saved in the database and shared by all notes.'}
+      </p>
 
-      <form onSubmit={handleSubmit} className="tag-form">
+      {!readOnly && (
+        <form onSubmit={handleSubmit} className="tag-form">
         <input
           type="text"
           value={name}
@@ -58,12 +63,15 @@ export default function TagPanel({ tags, error, onCreate }) {
         <button type="submit" className="button primary" disabled={saving}>
           {saving ? 'Adding...' : 'Add'}
         </button>
-      </form>
+        </form>
+      )}
 
-      {message && <p className="alert error">{message}</p>}
+      {!readOnly && message && <p className="alert error">{message}</p>}
 
       {tags.length === 0 ? (
-        <p className="muted">No tags yet. Create one above to start tagging notes.</p>
+        <p className="muted">
+          {readOnly ? 'No sample tags are available yet.' : 'No tags yet. Create one above to start tagging notes.'}
+        </p>
       ) : (
         <ul className="tag-list">
           {tags.map((tag) => (
