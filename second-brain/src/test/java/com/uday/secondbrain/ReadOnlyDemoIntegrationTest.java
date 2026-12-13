@@ -43,6 +43,8 @@ class ReadOnlyDemoIntegrationTest {
     @Autowired
     private TagRepository tagRepository;
 
+    private Long sampleNoteId;
+
     @BeforeEach
     void seedSampleWorkspace() {
         noteRepository.deleteAll();
@@ -56,7 +58,7 @@ class ReadOnlyDemoIntegrationTest {
         note.setTitle("Java Backend Revision");
         note.setContent("Spring Boot uses dependency injection and Spring Data JPA.");
         note.setTags(new ArrayList<>(List.of(savedTag)));
-        noteRepository.save(note);
+        sampleNoteId = noteRepository.save(note).getId();
     }
 
     @Test
@@ -93,13 +95,13 @@ class ReadOnlyDemoIntegrationTest {
         ResponseEntity<Map> createTag = restTemplate.postForEntity(
                 "/tags", Map.of("name", "Should not be created"), Map.class);
         ResponseEntity<Map> updateNote = restTemplate.exchange(
-                "/notes/1",
+                "/notes/" + sampleNoteId,
                 HttpMethod.PUT,
                 new HttpEntity<>(Map.of("title", "Changed", "content", "Changed")),
                 Map.class
         );
         ResponseEntity<Void> deleteNote = restTemplate.exchange(
-                "/notes/1", HttpMethod.DELETE, HttpEntity.EMPTY, Void.class);
+                "/notes/" + sampleNoteId, HttpMethod.DELETE, HttpEntity.EMPTY, Void.class);
 
         assertThat(createNote.getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
         assertThat(createTag.getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
