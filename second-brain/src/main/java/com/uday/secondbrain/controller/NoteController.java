@@ -22,17 +22,17 @@ public class NoteController {
     @PostMapping("/notes")
     public NoteResponse createNote(@Valid @RequestBody CreateNoteRequest request) {
 
-        return new NoteResponse(noteService.createNote(request));    }
+        return noteService.createNote(request);
+    }
 
     @GetMapping("/notes")
     public Page<NoteResponse> getAllNotes(Pageable pageable) {
-        return noteService.getAllNotes(pageable)
-                .map(NoteResponse::new);
+        return noteService.getAllNotes(pageable);
     }
 
     @PutMapping("/notes/{id}")
     public NoteResponse updateNote(@PathVariable Long id, @Valid @RequestBody UpdateNoteRequest request) {
-        return new NoteResponse(noteService.updateNote(id, request));
+        return noteService.updateNote(id, request);
     }
 
     @DeleteMapping("/notes/{id}")
@@ -42,10 +42,7 @@ public class NoteController {
     }
     @GetMapping("/notes/search")
     public List<NoteResponse> searchNotes(@RequestParam String keyword) {
-        return noteService.searchNotes(keyword)
-                .stream()
-                .map(NoteResponse::new)
-                .toList();
+        return noteService.searchNotes(keyword);
     }
 }
 
